@@ -1,0 +1,57 @@
+{{ block title }}
+Round {{ player.round_number }}
+{{ endblock }}
+
+{{ block content }}
+
+<h3>Employment Contract</h3>
+
+<p>
+    You are in Round {{ player.round_number }}.
+</p>
+
+{{ if player.frame == 'bonus' }}
+<p>
+    You will receive a base wage of <strong>${{ player.base_wage }}</strong>.
+    You can earn an additional <strong>${{ player.incentive_size }}</strong> bonus
+    if you achieve a HIGH outcome.
+</p>
+{{ else }}
+<p>
+    You will receive an initial wage of <strong>${{ player.starting_wage }}</strong>.
+    You will lose <strong>${{ player.incentive_size }}</strong>
+    if you achieve a LOW outcome.
+</p>
+{{ endif }}
+
+<p>
+    Higher effort increases your chance of a HIGH outcome, but effort is costly.
+</p>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Effort Level</th>
+        <th>Cost of Effort</th>
+        <th>Probability of HIGH</th>
+        <th>Probability of LOW</th>
+    </tr>
+
+    {{ for row in effort_table }}
+    <tr>
+        <td>{{ row.level }}</td>
+        <td>${{ row.cost }}</td>
+        <td>{{ row.high_prob }}%</td>
+        <td>{{ row.low_prob }}%</td>
+    </tr>
+    {{ endfor }}
+</table>
+
+<br>
+
+{{ formfields }}
+
+<br>
+
+{{ next_button }}
+
+{{ endblock }}

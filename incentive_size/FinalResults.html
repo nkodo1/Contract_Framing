@@ -1,0 +1,47 @@
+{{ block title }}
+Final Results
+{{ endblock }}
+
+{{ block content }}
+
+<h3>Thank you for completing the experiment.</h3>
+
+<p>
+    One round was randomly selected for payment.
+</p>
+
+<p>
+    <strong>Selected payment round:</strong> Round {{ pay_round }}
+</p>
+
+<p>
+    <strong>Contract frame in selected round:</strong> {{ paid_round.frame }}
+</p>
+
+<p>
+    <strong>Incentive size in selected round:</strong> ${{ paid_round.incentive_size }}
+</p>
+
+<p>
+    <strong>Effort level in selected round:</strong> {{ paid_round.effort }}
+</p>
+
+<p>
+    <strong>Outcome in selected round:</strong> {{ paid_round.outcome }}
+</p>
+
+<p>
+    <strong>Earnings from selected round:</strong> ${{ paid_round.round_earnings }}
+</p>
+
+<hr>
+
+<p>
+    <strong>Total earnings across all rounds:</strong> ${{ total_earnings }}
+</p>
+
+<p>
+    <strong>Final payment:</strong> {{ final_payment }}
+</p>
+
+{{ endblock }}

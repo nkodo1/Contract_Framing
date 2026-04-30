@@ -1,0 +1,53 @@
+{{ block title }}
+Round {{ player.round_number }} Results
+{{ endblock }}
+
+{{ block content }}
+
+<h3>Round Results</h3>
+
+<p>
+    <strong>Contract frame:</strong> {{ player.frame }}
+</p>
+
+<p>
+    <strong>Incentive size:</strong> ${{ player.incentive_size }}
+</p>
+
+<p>
+    <strong>Your effort level:</strong> {{ player.effort }}
+</p>
+
+<p>
+    <strong>Your cost of effort:</strong> ${{ player.effort_cost }}
+</p>
+
+<p>
+    <strong>Your probability of a HIGH outcome:</strong> {{ player.success_probability }}%
+</p>
+
+<p>
+    <strong>Random draw:</strong> {{ player.draw }}
+</p>
+
+<p>
+    <strong>Your outcome:</strong> {{ player.outcome }}
+</p>
+
+<p>
+    <strong>Your earnings for this round:</strong> ${{ player.round_earnings }}
+</p>
+
+<p>
+    <strong>Expected disappointment:</strong> {{ player.expected_disappointment }}
+</p>
+
+<p>
+    <strong>Fairness rating:</strong> {{ player.fairness }}
+</p>
+
+{{ next_button }}
+
+{{ endblock }}
+
+
